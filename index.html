@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INSUR — Insurance Intelligence for Contractors</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>INSUR</h1>
+      <p class="tagline">Find it. Compare it. Or build your own.</p>
+    </div>
+  </header>
+
+  <nav>
+    <button class="nav-btn active" data-tab="parser">Parse Requirements</button>
+    <button class="nav-btn" data-tab="compare">Compare Quotes</button>
+    <button class="nav-btn" data-tab="estimator">Rate Estimator</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: Requirements Parser -->
+    <section id="tab-parser" class="tab-content active">
+      <div class="card">
+        <h2>Paste Your Contract Requirements</h2>
+        <p class="hint">Paste the insurance requirements section from your contract. We'll extract exactly what coverage you need.</p>
+        <textarea id="contract-input" rows="10" placeholder="Example:
+Contractor shall maintain Commercial General Liability insurance with limits of not less than $1,000,000 per occurrence and $2,000,000 aggregate. Umbrella/excess liability of $5,000,000. Owner shall be named as additional insured. Coverage shall be primary and non-contributory. Waiver of subrogation required. 30 days prior written notice of cancellation."></textarea>
+        <button id="parse-btn" class="primary-btn">Parse Requirements</button>
+      </div>
+
+      <div id="parse-results" class="card results-card hidden">
+        <h2>Your Insurance Requirements</h2>
+        <div id="requirements-summary"></div>
+        <button id="find-quotes-btn" class="primary-btn">Find Matching Carriers</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: Quote Comparison -->
+    <section id="tab-compare" class="tab-content">
+      <div class="card">
+        <h2>Compare Quotes</h2>
+        <p class="hint">Enter quotes you've received from carriers, or use our carrier links to get quotes. We'll score each against your requirements.</p>
+
+        <div id="no-requirements-warning" class="warning hidden">
+          <p>No requirements parsed yet. <a href="#" id="go-to-parser">Parse your contract first</a> for accurate scoring.</p>
+        </div>
+
+        <div id="quotes-container">
+          <div class="quote-entry" data-index="0">
+            <h3>Quote #1</h3>
+            <div class="form-grid">
+              <label>Carrier Name
+                <input type="text" class="q-carrier" placeholder="e.g. Hartford">
+              </label>
+              <label>Annual Premium ($)
+                <input type="number" class="q-annual" placeholder="2400">
+              </label>
+              <label>GL Per Occurrence ($)
+                <input type="number" class="q-gl-occ" placeholder="1000000">
+              </label>
+              <label>GL Aggregate ($)
+                <input type="number" class="q-gl-agg" placeholder="2000000">
+              </label>
+              <label>Umbrella ($)
+                <input type="number" class="q-umbrella" placeholder="5000000">
+              </label>
+              <label>AM Best Rating
+                <select class="q-ambest">
+                  <option value="">Unknown</option>
+                  <option value="A++">A++</option>
+                  <option value="A+">A+</option>
+                  <option value="A">A</option>
+                  <option value="A-">A-</option>
+                  <option value="B++">B++</option>
+                  <option value="B+">B+</option>
+                </select>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" class="q-ai"> Additional Insured Available
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" class="q-pnc"> Primary &amp; Non-Contributory
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" class="q-waiver"> Waiver of Subrogation
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" class="q-sameday"> Same-Day Certificate
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" class="q-online"> Online Quote Available
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="add-quote-btn" class="secondary-btn">+ Add Another Quote</button>
+          <button id="compare-btn" class="primary-btn">Compare Quotes</button>
+        </div>
+      </div>
+
+      <div id="compare-results" class="card results-card hidden">
+        <h2>Comparison Results</h2>
+        <div id="comparison-table"></div>
+      </div>
+
+      <div class="card">
+        <h2>Get Quotes From These Carriers</h2>
+        <p class="hint">These carriers offer online quotes for contractor insurance.</p>
+        <div id="carrier-links" class="carrier-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Rate Estimator -->
+    <section id="tab-estimator" class="tab-content">
+      <div class="card">
+        <h2>Rate Estimator</h2>
+        <p class="hint">Get an estimated annual premium range based on your trade, state, and business size.</p>
+        <div class="form-grid">
+          <label>Trade / Industry
+            <select id="est-trade">
+              <option value="">Select your trade...</option>
+              <option value="general-contractor">General Contractor</option>
+              <option value="electrical">Electrical</option>
+              <option value="plumbing">Plumbing / HVAC</option>
+              <option value="roofing">Roofing</option>
+              <option value="painting">Painting / Drywall</option>
+              <option value="landscaping">Landscaping</option>
+              <option value="cleaning">Cleaning / Janitorial</option>
+              <option value="it-consulting">IT / Tech Consulting</option>
+              <option value="engineering">Engineering Consulting</option>
+              <option value="construction-mgmt">Construction Management</option>
+              <option value="handyman">Handyman</option>
+              <option value="concrete">Concrete / Masonry</option>
+              <option value="flooring">Flooring</option>
+              <option value="welding">Welding / Fabrication</option>
+              <option value="excavation">Excavation / Grading</option>
+            </select>
+          </label>
+          <label>State
+            <select id="est-state">
+              <option value="">Select state...</option>
+            </select>
+          </label>
+          <label>Annual Revenue ($)
+            <input type="number" id="est-revenue" placeholder="500000">
+          </label>
+          <label>Number of Employees
+            <input type="number" id="est-employees" placeholder="5">
+          </label>
+          <label>Coverage Level
+            <select id="est-coverage">
+              <option value="basic">Basic ($500K/$1M GL)</option>
+              <option value="standard" selected>Standard ($1M/$2M GL)</option>
+              <option value="enhanced">Enhanced ($1M/$2M GL + $5M Umbrella)</option>
+            </select>
+          </label>
+        </div>
+        <button id="estimate-btn" class="primary-btn">Estimate Premium</button>
+      </div>
+
+      <div id="estimate-results" class="card results-card hidden">
+        <h2>Estimated Annual Premium</h2>
+        <div id="estimate-summary"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="disclaimer">
+      <p><strong>Disclaimer:</strong> INSUR is an informational tool only. It does not sell, bind, or issue insurance policies.
+      Rates shown are estimates based on public data — actual premiums may vary. Consult a licensed insurance professional
+      for advice specific to your situation. INSUR has no affiliation with any insurance carrier and receives no referral fees.</p>
+    </div>
+    <p class="copyright">&copy; 2026 INSUR. Open source. $0 hosting.</p>
+  </footer>
+
+  <script src="js/parser.js"></script>
+  <script src="js/quotes.js"></script>
+  <script src="js/carriers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
